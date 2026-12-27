@@ -1,0 +1,88 @@
+CONFIG_IDF_TARGET="esp32p4"
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partition_tables/16M.csv"
+CONFIG_SPIRAM=y
+CONFIG_IDF_EXPERIMENTAL_FEATURES=y
+CONFIG_BT_ENABLED=n
+CONFIG_ESP_WIFI_IRAM_OPT=y
+CONFIG_ESP_WIFI_RX_IRAM_OPT=y
+CONFIG_ESP_HOSTED_HOST_RESTART_NO_COMMUNICATION_WITH_SLAVE=n
+CONFIG_ESP_HOSTED_ENABLE_BT_NIMBLE=n
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+CONFIG_CUSTOM_CA_TANMATSU_APPS=y
+CONFIG_CUSTOM_CA_TANMATSU_OTA=y
+CONFIG_LCD_DSI_ISR_IRAM_SAFE=y
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=65536
+CONFIG_FATFS_VOLUME_COUNT=3
+CONFIG_FATFS_VFS_FSTAT_BLKSIZE=8192
+CONFIG_FATFS_USE_FASTSEEK=y
+CONFIG_FATFS_FAST_SEEK_BUFFER_SIZE=64
+CONFIG_FATFS_ALLOC_PREFER_EXTRAM=n
+CONFIG_SPI_FLASH_SUPPORT_WINBOND_CHIP=y
+CONFIG_USB_HOST_HUBS_SUPPORTED=y
+CONFIG_BOOTLOADER_REGION_PROTECTION_ENABLE=n
+
+# From tanmatsu-snes: rev <3 silicon, full speed, bigger L2 cache
+# (Retro_Metro measured 256 KB with 128-byte lines: 13.2 ms a frame
+# against 18.9 with 128 KB and 64-byte lines, DEVNOTES #83)
+CONFIG_CACHE_L2_CACHE_LINE_128B=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y
+CONFIG_CACHE_L2_CACHE_256KB=y
+CONFIG_SPIRAM_MEMTEST=n
+CONFIG_FATFS_MAX_LFN=255
+# The engine's file names are UTF-8: a savegame has the same name on a PC.
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+
+# No serial console on the Tanmatsu: after a crash, start again (the next run
+# logs the reset reason to the SD card) instead of halting on a frozen screen.
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+
+# No power management: the game wants 360 MHz all the time, as the launcher
+# does. With it, homm2 once stopped at its start on an assert in the change
+# of the processor's clock (port-game, diagnostics.md, "The crash record").
+CONFIG_PM_ENABLE=n
+
+# Internal RAM (docs/scout/check.md, 4.4). The engine's static data goes to
+# PSRAM (components/s25rttr/linker.lf), the game task's stack too. A game has
+# about 44,000 more blocks than the menu, most of them small: any limit above
+# 0 gives them the internal RAM until only the reserve is left. Drivers,
+# tasks and queues ask for internal RAM by name.
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+CONFIG_SPIRAM_ALLOW_STACK_EXTERNAL_MEMORY=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0
+# The mixer (port/audio/AudioTanmatsu.cpp) calls nothing deep.
+CONFIG_TPK_AUDIO_TASK_STACK=4096
+
+# The engine needs dynamic_cast and exceptions (damaged files, Lua, texts to
+# numbers).
+CONFIG_COMPILER_CXX_RTTI=y
+CONFIG_COMPILER_CXX_EXCEPTIONS=y
+
+# The engine limits its frame rate with sleeps of a few ms (FrameCounter.cpp):
+# ticks of 10 ms would stretch each of them.
+CONFIG_FREERTOS_HZ=1000
+
+# The start of a game with four computer players on a large map is one step
+# without a picture: 22 s in the model (check.md 4.1).
+CONFIG_TPK_CRASHLOG_STALL_SECONDS=120
+
+# --- WHY2025 badge hardware (added by port_app_to_why2025.py) ---
+CONFIG_BSP_TARGET_WHY2025=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+# PSRAM: 120 MHz (patches/esp-idf, tools/patch_esp_idf.sh). From 140 MHz DMA writes (the SD card) flip bits on the WHY2025.
+CONFIG_SPIRAM_SPEED_120M=y
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CMD_SLOT_1=33
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CLK_SLOT_1=32
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D0_SLOT_1=28
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=31
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=30
+CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=29
+CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=12
+CONFIG_ESP_HOSTED_SLAVE_RESET_ON_EVERY_HOST_BOOTUP=y
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y
+CONFIG_ESP32P4_REV_MIN_0=y
+CONFIG_UAC_NUM_ISOC_URBS=4
+CONFIG_UAC_NUM_PACKETS_PER_URB=8

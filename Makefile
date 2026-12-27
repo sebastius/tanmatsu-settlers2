@@ -42,10 +42,12 @@ IDF_GITHUB_ASSETS ?= dl.espressif.com/github_assets
 MAKEFLAGS += --silent
 SHELL := /usr/bin/env bash
 
-ifeq ($(DEVICE), tanmatsu)
+ifeq ($(DEVICE), why2025)
+IDF_TARGET ?= esp32p4
+else ifeq ($(DEVICE), tanmatsu)
 IDF_TARGET ?= esp32p4
 else
-$(error "This port runs on the Tanmatsu only: DEVICE=tanmatsu")
+$(error "This port runs on the Tanmatsu and the WHY2025 badge: DEVICE=tanmatsu or why2025")
 endif
 
 IDF_PARAMS := -B $(BUILD) -DS2_RELEASE=$(RELEASE) -DDEVICE=$(DEVICE) -DSDKCONFIG_DEFAULTS="$(SDKCONFIG_DEFAULTS)" -DSDKCONFIG=$(SDKCONFIG) -DIDF_TARGET=$(IDF_TARGET)

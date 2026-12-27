@@ -143,7 +143,7 @@ void makeFirstSettings()
         return;
     SETTINGS.global.submitDebugData = SubmitDebugData::AlwaysAsk; // Upstream's crash upload is not in this build
     SETTINGS.global.useUPNP = false;
-    SETTINGS.video.windowedSize = SETTINGS.video.fullscreenSize = VideoMode(800, 480);
+    SETTINGS.video.windowedSize = SETTINGS.video.fullscreenSize = VideoMode(S2_SCREEN_W, S2_SCREEN_H);
     SETTINGS.video.displayMode = DisplayMode::Windowed;
     SETTINGS.video.displayMode.resizeable = false;
     SETTINGS.video.framerate = 30;

@@ -36,5 +36,8 @@ EDITS = [
      'text->resize(elMin(text->getContentSize(), Extent(maxTextWidth, getIwSize().y - textSpace - buttonSpace - buttonSize.y - 2)));'),
     ('libs/s25main/drivers/VideoDriverWrapper.h',
      'MinWindowSize{800, 600}',
-     'MinWindowSize{800, 480}'),
+     'MinWindowSize{S2_SCREEN_W, S2_SCREEN_H}'),
+    ('libs/s25main/drivers/VideoDriverWrapper.h',
+     '#pragma once\n',
+     '#pragma once\n\n// The screen of the port: 800x480 on the Tanmatsu, 720x720 on the WHY2025 badge\n#ifndef S2_SCREEN_W\n#define S2_SCREEN_W 800\n#define S2_SCREEN_H 480\n#endif\n'),
 ]

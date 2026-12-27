@@ -26,6 +26,12 @@ idf_component_register(
     LDFRAGMENTS linker.lf
 )
 target_compile_definitions(${COMPONENT_LIB} PRIVATE ${S2_DEFINES})
+# The WHY2025 badge's panel is square: the engine draws all of it, without scaling
+if(CONFIG_BSP_TARGET_WHY2025)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE S2_SCREEN_W=720 S2_SCREEN_H=720)
+else()
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE S2_SCREEN_W=800 S2_SCREEN_H=480)
+endif()
 
 # uint32_t is "unsigned long" on this compiler. The engine expects "unsigned
 # int" (overloads, std::max, Lua conversions). Every C++ file that shares

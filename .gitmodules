@@ -1,6 +1,7 @@
 [submodule "port-kit"]
 	path = port-kit
-	url = https://github.com/annejan/tanmatsu-port-kit
+	url = https://github.com/sebastius/tanmatsu-port-kit
+	branch = why2025
 [submodule "components/s25rttr/s25client"]
 	path = components/s25rttr/s25client
 	url = https://github.com/Return-To-The-Roots/s25client.git

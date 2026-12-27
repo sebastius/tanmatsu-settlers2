@@ -30,7 +30,7 @@
 
 namespace {
 const char TAG[] = "s2-video";
-constexpr int width = 800, height = 480;
+constexpr int width = S2_SCREEN_W, height = S2_SCREEN_H;
 
 uint16_t* pictures[2];
 int drawing = 0;               // the picture of the next frame
